@@ -12,6 +12,10 @@ let uploadedImage = null;
 
 function navigate() {
   const requested = location.hash.slice(1);
+  if (requested === 'main') {
+    document.getElementById('main').focus();
+    return;
+  }
   const page = Object.hasOwn(labels, requested) ? requested : 'overview';
   document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== page; });
   document.querySelectorAll('.nav-item').forEach(link => {
@@ -162,8 +166,10 @@ document.getElementById('export-report').addEventListener('click', () => {
   const link = document.createElement('a');
   link.href = url;
   link.download = `openjunction-${activeScenario}-demo.json`;
+  document.body.append(link);
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 });
 window.addEventListener('hashchange', navigate);
 window.addEventListener('beforeunload', () => { if (uploadedImage) URL.revokeObjectURL(uploadedImage); });
