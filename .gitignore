@@ -1,0 +1,36 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.model-cache/
+
+# Generated output and local data
+dist/
+build/
+data/
+datasets/
+checkpoints/
+*.pt
+*.pth
+*.h5
+*.onnx
+*.log
+tmp/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
